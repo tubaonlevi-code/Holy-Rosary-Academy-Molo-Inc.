@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holy Rosary Academy </title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+    <section class="header">
+        <nav>
+            <a href="index.html"><img src="images/logo.png" alt="Holy Rosary Academy logo"></a>
+            <div class="nav-links" id="navLinks">
+                <i class="fa fa-times" onclick="hideMenu()"></i>
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="course.html">COURSE</a></li>
+                    <li><a href="blog.html">BLOG</a></li>
+                    <li><a href="contact.html">CONTACT</a></li>
+                </ul>
+            </div>
+            <i class="fa fa-bars" onclick="showMenu()"></i>
+        </nav>
+
+        <div class="text-box">
+            <h1>"Academic Excellence Guided by Faith"</h1>
+            <p>This is the official website of<br> Holy Rosary Academy Inc. Molo </p>
+            <a href="https://www.facebook.com/hramoloinc" class="hero-btn" target="_blank" rel="noopener noreferrer">
+                Visit our Facebook Page
+            </a>
+
+
+
+        </div>
+
+
+    </section>
+
+    
+
+   
+
+    <section class="campus">
+        <h1>School Campus</h1>
+        <p>A school campus is the physical area or grounds where a school is located. It usually includes all the buildings, facilities, and spaces that students, teachers, and staff use for learning, teaching, and other activities.</p>
+
+        <div class="row">
+            <div class="campus-col">
+                <img src="images/field.jpg" alt="Soccer field">
+                <div class="layer">
+                    <h3>Soccer Field</h3>
+                </div>
+            </div>
+            <div class="campus-col">
+                <img src="images/basketball.jpg" alt="Basketball court">
+                <div class="layer">
+                    <h3>Basketball Court</h3>
+                </div>
+            </div>
+            <div class="campus-col">
+                <img src="images/hall.jpg" alt="Mo. Rosario Hall">
+                <div class="layer">
+                    <h3>Mo. Rosario Hall</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <section class="facilities">
+        <h1>Our Facilities</h1>
+        <p>School facilities are the resources and spaces provided by a school to support learning, teaching, and student development. These include:</p>
+
+        <div class="row">
+            <div class="facilities-col">
+                <img src="images/St.Thomas.jpg" alt="St. Thomas Aquinas Building">
+                <h3>St. Thomas Aquinas Building</h3>
+                <p>St. Thomas Aquinas Building serves as a central academic hub of the school, housing the Academic Coordinator’s Office and the Learners’ Officer to support students’ academic needs. </p>
+            </div>
+            <div class="facilities-col">
+                <img src="images/library.jpg" alt="School library">
+                <h3>Our School Library</h3>
+                <p>The library is a quiet and welcoming space designed to support learning and research. It provides a wide collection of books, references, and learning materials that help students with their studies and assignments. The library also offers a comfortable environment where learners can read, study, and develop good research habits in a calm and organized setting.</p>
+            </div>
+            <div class="facilities-col">
+                <img src="images/cafeteria.jpg" alt="School cafeteria">
+                <h3>Our Classroom</h3>
+                <p>Our classrooms provide a comfortable, safe, and engaging environment that supports effective learning. Each room is designed to be spacious, well-lit, and properly ventilated, helping students stay focused and active throughout the day. Equipped with essential learning materials and modern teaching tools, our classrooms encourage participation, creativity, and collaboration. With a supportive atmosphere guided by dedicated teachers, students are inspired to learn, grow, and achieve their full potential.</p>
+            </div>
+        </div>
+
+
+    </section>
+
+   
+
+    
+
+   
+    <section class="cta">
+        <h1>Get to Know Our School</h1>
+        <a href="explore.html" class="hero-btn red-btn">Explore Now</a>
+    </section>
+
+
+
+
+
+    <section class="footer">
+        <h4>About Us</h4>
+        <p>Holy Rosary Academy Inc. provides quality education in a nurturing environment, focusing on academic excellence and character development.<br> We prepare students for success in higher education, careers, and as responsible members of society.</p>
+        <div class="icons">
+            <i class="fa fa-facebook"></i>
+            <i class="fa fa-envelope"></i>
+            <i class="fa fa-instagram"></i>
+            <i class="fa fa-linkedin"></i>
+        </div>
+        <p>&copy; 2026 Holy Rosary Academy Inc. All Rights Reserved.</p>
+    </section>
+
+  
+    <script>
+        var navLinks = document.getElementById("navLinks");
+
+        function showMenu() {
+            navLinks.style.right = "0";
+        }
+
+        function hideMenu() {
+            navLinks.style.right = "-200px";
+        }
+    </script>
+
+</body>
+
+</html>

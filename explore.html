@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Us</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+
+<body>
+    <section class="sub-header">
+        <nav>
+            <a href="index.html"><img src="images/logo.png" alt="Holy Rosary Academy logo"></a>
+            <div class="nav-links" id="navLinks">
+                <i class="fa fa-times" onclick="hideMenu()"></i>
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="course.html">COURSE</a></li>
+                    <li><a href="blog.html">BLOG</a></li>
+                    <li><a href="contact.html">CONTACT</a></li>
+                </ul>
+            </div>
+            <i class="fa fa-bars" onclick="showMenu()"></i>
+        </nav>
+        <h1>Why Choose Us?</h1>
+    </section>
+    <section class="why-choose">
+        <h2>Holy Rosary Academy Inc.</h2>
+        <p>
+            Choosing our school means becoming part of a community that values both academic excellence and personal growth. We provide a supportive learning environment where students are guided by dedicated teachers who are committed to helping each learner reach their full potential. Through quality education, modern teaching methods, and engaging activities, we ensure that students gain not only knowledge but also the skills needed to succeed in their future endeavors.
+        </p>
+
+        <p>
+            Our school also focuses on building strong values, discipline, and character. We believe that education goes beyond the classroom, which is why we promote leadership, responsibility, and service to others. With a variety of programs, facilities, and opportunities for involvement, students are encouraged to discover their talents and grow into confident, well-rounded individuals prepared for both higher education and life.
+        </p>
+</section>
+
+        <section class="video-section">
+            <h1>Take a Tour of Our School</h1>
+            <div class="video-container">
+                <video controls width="100%" poster="images/weoffer.jpg">
+                    <source src="videos/school-tour.mp4" type="video/mp4">
+                    <source src="videos/school-tour.webm" type="video/webm">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </section>
+
+      
+
+        <section class="footer">
+            <h4>About Us</h4>
+            <p>Holy Rosary Academy Inc. provides quality education in a nurturing environment, focusing on academic excellence and character development.<br>We prepare students for success in higher education, careers, and as responsible members of society.</p>
+            <div class="icons">
+                <i class="fa fa-facebook"></i>
+                <i class="fa fa-envelope"></i>
+                <i class="fa fa-instagram"></i>
+                <i class="fa fa-linkedin"></i>
+            </div>
+            <p>Made with <i class="fa fa-heart-o"></i> by Grade 8 – St. Martin</p>
+            <p>&copy; 2026 Holy Rosary Academy Inc. All Rights Reserved.</p>
+        </section>
+
+   
+
+        <script>
+            var navLinks = document.getElementById("navLinks");
+
+            function showMenu() {
+                navLinks.style.right = "0";
+            }
+
+            function hideMenu() {
+                navLinks.style.right = "-200px";
+            }
+        </script>
+
+</body>
+
+</html>

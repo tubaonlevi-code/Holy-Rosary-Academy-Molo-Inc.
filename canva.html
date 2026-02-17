@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Holy Rosary Academy</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&amp;family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;family=DM+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+        }
+
+        /* ===== CSS Variables ===== */
+        :root {
+            --clr-bg: #0B1D3A;
+            --clr-surface: #F4EDE4;
+            --clr-text: #1A1A2E;
+            --clr-primary: #B8860B;
+            --clr-secondary: #3A6B8C;
+        }
+
+        /* ===== Scrollbar ===== */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--clr-bg); }
+        ::-webkit-scrollbar-thumb { background: var(--clr-primary); border-radius: 4px; }
+
+        /* ===== Animations ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(40px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes crossGlow {
+            0%, 100% { filter: drop-shadow(0 0 6px rgba(184,134,11,0.3)); }
+            50% { filter: drop-shadow(0 0 18px rgba(184,134,11,0.7)); }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== Navigation ===== */
+        .site-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 40px;
+            background: rgba(11, 29, 58, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(184,134,11,0.2);
+            transition: all 0.3s ease;
+        }
+        .site-nav.scrolled {
+            padding: 10px 40px;
+            background: rgba(11, 29, 58, 0.97);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        .nav-logo-icon {
+            width: 44px;
+            height: 44px;
+            animation: crossGlow 3s ease-in-out infinite;
+        }
+        .nav-logo-text {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--clr-primary);
+            letter-spacing: 1.5px;
+        }
+        .nav-links-list {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 8px;
+        }
+        .nav-links-list a {
+            text-decoration: none;
+            color: var(--clr-surface);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 13px;
+            letter-spacing: 2px;
+            padding: 8px 18px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-links-list a::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--clr-primary);
+            transition: width 0.3s ease;
+        }
+        .nav-links-list a:hover::after,
+        .nav-links-list a.active::after {
+            width: 60%;
+        }
+        .nav-links-list a:hover {
+            color: var(--clr-primary);
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+            z-index: 1001;
+        }
+        .hamburger span {
+            width: 26px;
+            height: 2px;
+            background: var(--clr-surface);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+        .mobile-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 29, 58, 0.97);
+            z-index: 999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+        }
+        .mobile-overlay.open { display: flex; }
+        .mobile-overlay a {
+            text-decoration: none;
+            color: var(--clr-surface);
+            font-family: 'Cinzel', serif;
+            font-size: 22px;
+            letter-spacing: 3px;
+            padding: 12px 24px;
+            transition: color 0.3s ease;
+        }
+        .mobile-overlay a:hover { color: var(--clr-primary); }
+
+        /* ===== Hero Section ===== */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            min-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(160deg, #06101F 0%, #0B1D3A 35%, #132E54 65%, #0E2442 100%);
+            overflow: hidden;
+        }
+        .hero-bg-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.04;
+            background-image:
+                radial-gradient(circle at 20% 30%, var(--clr-primary) 1px, transparent 1px),
+                radial-gradient(circle at 80% 70%, var(--clr-primary) 1px, transparent 1px),
+                radial-gradient(circle at 50% 50%, var(--clr-primary) 0.5px, transparent 0.5px);
+            background-size: 60px 60px, 80px 80px, 40px 40px;
+        }
+        .hero-ornament {
+            position: absolute;
+            opacity: 0.06;
+        }
+        .hero-ornament-left {
+            left: -60px;
+            top: 20%;
+            width: 300px;
+            height: 300px;
+            border: 2px solid var(--clr-primary);
+            border-radius: 50%;
+        }
+        .hero-ornament-right {
+            right: -80px;
+            bottom: 15%;
+            width: 400px;
+            height: 400px;
+            border: 2px solid var(--clr-secondary);
+            border-radius: 50%;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 120px 24px 60px;
+            max-width: 850px;
+        }
+        .hero-cross {
+            margin: 0 auto 28px;
+            animation: float 4s ease-in-out infinite, crossGlow 3s ease-in-out infinite;
+        }
+        .hero-tagline {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--clr-primary);
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease both;
+        }
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(32px, 5.5vw, 62px);
+            font-weight: 700;
+            color: var(--clr-surface);
+            line-height: 1.15;
+            margin: 0 0 24px;
+            animation: fadeInUp 0.8s ease 0.15s both;
+        }
+        .hero-title-accent {
+            background: linear-gradient(90deg, var(--clr-primary), #D4A843, var(--clr-primary));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s linear infinite;
+        }
+        .hero-subtitle {
+            font-family: 'Lora', serif;
+            font-size: clamp(15px, 2vw, 19px);
+            color: rgba(244,237,228,0.7);
+            line-height: 1.7;
+            margin: 0 auto 40px;
+            max-width: 600px;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.45s both;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 36px;
+            background: linear-gradient(135deg, var(--clr-primary), #D4A843);
+            color: #0B1D3A;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(184,134,11,0.4);
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 36px;
+            background: transparent;
+            color: var(--clr-surface);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+            border-radius: 6px;
+            border: 1.5px solid rgba(244,237,228,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+        .btn-secondary:hover {
+            border-color: var(--clr-primary);
+            color: var(--clr-primary);
+            transform: translateY(-2px);
+        }
+        .hero-scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(244,237,228,0.4);
+            font-size: 11px;
+            letter-spacing: 2px;
+            animation: fadeInUp 0.8s ease 0.6s both;
+            cursor: pointer;
+        }
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--clr-primary), transparent);
+            animation: float 2s ease-in-out infinite;
+        }
+
+        /* ===== Section Shared ===== */
+        .section-heading {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(26px, 4vw, 42px);
+            font-weight: 600;
+            color: var(--clr-text);
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--clr-primary), #D4A843);
+            margin: 0 auto 20px;
+            border-radius: 2px;
+        }
+        .section-description {
+            font-family: 'Lora', serif;
+            font-size: clamp(14px, 1.6vw, 16px);
+            color: #555;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px;
+            line-height: 1.8;
+        }
+
+        /* ===== Courses Section ===== */
+        .courses-section {
+            background: var(--clr-surface);
+            padding: 90px 24px;
+            position: relative;
+        }
+        .courses-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--clr-bg), var(--clr-primary), var(--clr-secondary), var(--clr-primary), var(--clr-bg));
+        }
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .course-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 36px 28px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--clr-primary), var(--clr-secondary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        .course-card:hover::before { transform: scaleX(1); }
+        .course-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 60px rgba(11,29,58,0.12);
+        }
+        .course-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, rgba(11,29,58,0.07), rgba(184,134,11,0.1));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        .course-card:hover .course-icon {
+            background: linear-gradient(135deg, var(--clr-primary), #D4A843);
+        }
+        .course-card:hover .course-icon svg { stroke: #fff; }
+        .course-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--clr-primary);
+            transition: stroke 0.3s ease;
+        }
+        .course-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--clr-text);
+            margin: 0 0 12px;
+        }
+        .course-card p {
+            font-family: 'Lora', serif;
+            font-size: 14px;
+            color: #666;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* ===== Campus Section ===== */
+        .campus-section {
+            background: var(--clr-bg);
+            padding: 90px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        .campus-section .section-heading { color: var(--clr-surface); }
+        .campus-section .section-description { color: rgba(244,237,228,0.6); }
+        .campus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .campus-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            transition: transform 0.4s ease;
+        }
+        .campus-card:hover { transform: scale(1.03); }
+        .campus-card-bg {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+        .campus-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(11,29,58,0.9) 0%, transparent 60%);
+            display: flex;
+            align-items: flex-end;
+            padding: 24px;
+            transition: background 0.3s ease;
+        }
+        .campus-card:hover .campus-card-overlay {
+            background: linear-gradient(to top, rgba(11,29,58,0.95) 0%, rgba(11,29,58,0.3) 100%);
+        }
+        .campus-card-label {
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--clr-surface);
+            letter-spacing: 1px;
+        }
+
+        /* ===== Stats Section ===== */
+        .stats-section {
+            background: linear-gradient(135deg, #0E2442, #132E54);
+            padding: 60px 24px;
+            border-top: 1px solid rgba(184,134,11,0.15);
+            border-bottom: 1px solid rgba(184,134,11,0.15);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 32px;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .stat-item h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 700;
+            color: var(--clr-primary);
+            margin: 0;
+        }
+        .stat-item p {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            color: rgba(244,237,228,0.6);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 8px 0 0;
+        }
+
+        /* ===== CTA Section ===== */
+        .cta-section {
+            background: var(--clr-surface);
+            padding: 90px 24px;
+            text-align: center;
+        }
+        .cta-inner {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .cta-inner .section-heading {
+            margin-bottom: 16px;
+        }
+        .cta-text {
+            font-family: 'Lora', serif;
+            font-size: 16px;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 36px;
+        }
+
+        /* ===== Footer ===== */
+        .site-footer {
+            background: #06101F;
+            padding: 60px 24px 30px;
+            color: rgba(244,237,228,0.5);
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto 40px;
+        }
+        .footer-col h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--clr-primary);
+            margin: 0 0 16px;
+            letter-spacing: 1px;
+        }
+        .footer-col p, .footer-col li {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            line-height: 2;
+            color: rgba(244,237,228,0.5);
+        }
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .footer-col a {
+            color: rgba(244,237,228,0.5);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-col a:hover { color: var(--clr-primary); }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(244,237,228,0.08);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            color: rgba(244,237,228,0.3);
+            letter-spacing: 1px;
+        }
+
+        /* ===== Mobile Responsive ===== */
+        @media (max-width: 768px) {
+            .site-nav { padding: 12px 20px; }
+            .nav-links-list { display: none; }
+            .hamburger { display: flex; }
+            .hero-content { padding: 100px 20px 80px; }
+            .courses-section, .campus-section, .cta-section { padding: 60px 16px; }
+            .campus-grid { grid-template-columns: repeat(2, 1fr); }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-content { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .campus-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app-wrapper" style="width: 100%; height: 100%; overflow: auto;"><!-- Navigation -->
+   <header>
+    <nav class="site-nav" id="siteNav" role="navigation" aria-label="Main navigation"><a href="#" class="nav-logo" onclick="event.preventDefault();">
+      <svg class="nav-logo-icon" viewbox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="20" stroke="#B8860B" stroke-width="1.5" opacity="0.4" /> <line x1="22" y1="6" x2="22" y2="38" stroke="#B8860B" stroke-width="2" stroke-linecap="round" /> <line x1="12" y1="16" x2="32" y2="16" stroke="#B8860B" stroke-width="2" stroke-linecap="round" /> <circle cx="22" cy="22" r="3" fill="#B8860B" opacity="0.3" />
+      </svg><span class="nav-logo-text" id="navLogoText">Holy Rosary Academy</span> </a>
+     <ul class="nav-links-list">
+      <li><a href="#hero" class="active">HOME</a></li>
+      <li><a href="#courses">COURSES</a></li>
+      <li><a href="#campus">CAMPUS</a></li>
+      <li><a href="#cta">CONTACT</a></li>
+     </ul>
+     <div class="hamburger" id="hamburger" onclick="toggleMenu()" role="button" aria-label="Toggle menu" tabindex="0"><span></span><span></span><span></span>
+     </div>
+    </nav>
+    <div class="mobile-overlay" id="mobileOverlay"><a href="#hero" onclick="closeMenu()">HOME</a> <a href="#courses" onclick="closeMenu()">COURSES</a> <a href="#campus" onclick="closeMenu()">CAMPUS</a> <a href="#cta" onclick="closeMenu()">CONTACT</a>
+    </div>
+   </header>
+   <main><!-- Hero Section -->
+    <section class="hero-section" id="hero">
+     <div class="hero-bg-pattern"></div>
+     <div class="hero-ornament hero-ornament-left"></div>
+     <div class="hero-ornament hero-ornament-right"></div>
+     <div class="hero-content">
+      <svg class="hero-cross" width="48" height="48" viewbox="0 0 48 48" fill="none"><line x1="24" y1="4" x2="24" y2="44" stroke="#B8860B" stroke-width="2.5" stroke-linecap="round" /> <line x1="10" y1="18" x2="38" y2="18" stroke="#B8860B" stroke-width="2.5" stroke-linecap="round" /> <circle cx="24" cy="18" r="4" stroke="#B8860B" stroke-width="1" fill="none" opacity="0.4" />
+      </svg>
+      <p class="hero-tagline">Est. — Molo, Iloilo</p>
+      <h1 class="hero-title" id="heroTitle"><span class="hero-title-accent" id="heroTitleAccent">Academic Excellence</span><br>
+       Guided by Faith</h1>
+      <p class="hero-subtitle" id="heroSubtitle">This is the official website of Holy Rosary Academy Inc. Molo — nurturing minds and hearts through Catholic education.</p>
+      <div class="hero-buttons"><a href="https://www.facebook.com/hramoloinc" class="btn-primary" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+         <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+        </svg> Visit Facebook </a> <a href="#courses" class="btn-secondary"> Explore Courses 
+        <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+         <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+        </svg></a>
+      </div>
+     </div>
+     <div class="hero-scroll-indicator" onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})"><span>SCROLL</span>
+      <div class="scroll-line"></div>
+     </div>
+    </section><!-- Courses Section -->
+    <section class="courses-section" id="courses">
+     <h2 class="section-heading animate-on-scroll" id="coursesHeading">Courses We Offer</h2>
+     <div class="section-divider animate-on-scroll"></div>
+     <p class="section-description animate-on-scroll">We offer a range of academic courses designed to support students' learning and overall development, building strong foundations in knowledge and essential life skills.</p>
+     <div class="courses-grid">
+      <div class="course-card animate-on-scroll">
+       <div class="course-icon">
+        <svg viewbox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+        </svg>
+       </div>
+       <h3>Intermediate</h3>
+       <p>Core subjects including English, Mathematics, Science, and Social Studies designed to strengthen knowledge and improve critical thinking for academic growth.</p>
+      </div>
+      <div class="course-card animate-on-scroll">
+       <div class="course-icon">
+        <svg viewbox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" />
+        </svg>
+       </div>
+       <h3>Degree</h3>
+       <p>Comprehensive programs developing intellectual abilities through structured instruction, analytical thinking, and subject mastery for higher education preparation.</p>
+      </div>
+      <div class="course-card animate-on-scroll">
+       <div class="course-icon">
+        <svg viewbox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /><path d="M12 3v2M12 13v2" />
+        </svg>
+       </div>
+       <h3>Post Graduate</h3>
+       <p>Advanced programs combining research-led learning with real-world application, preparing students for leadership roles and meaningful contributions in their fields.</p>
+      </div>
+     </div>
+    </section><!-- Campus Section -->
+    <section class="campus-section" id="campus">
+     <h2 class="section-heading animate-on-scroll" id="campusHeading">School Campus</h2>
+     <div class="section-divider animate-on-scroll"></div>
+     <p class="section-description animate-on-scroll">Our campus provides a nurturing environment with modern facilities, green spaces, and areas designed for learning, prayer, and community building.</p>
+     <div class="campus-grid">
+      <div class="campus-card animate-on-scroll">
+       <div class="campus-card-bg" style="background: linear-gradient(135deg, #1a3a5c, #2c5f8a);">
+        <svg width="60" height="60" viewbox="0 0 60 60" fill="none"><rect x="10" y="20" width="40" height="28" rx="3" stroke="#B8860B" stroke-width="1.5" fill="none" /> <rect x="15" y="25" width="10" height="8" rx="1" stroke="#F4EDE4" stroke-width="1" fill="none" opacity="0.5" /> <rect x="35" y="25" width="10" height="8" rx="1" stroke="#F4EDE4" stroke-width="1" fill="none" opacity="0.5" /> <rect x="24" y="34" width="12" height="14" rx="1" stroke="#F4EDE4" stroke-width="1" fill="none" opacity="0.5" /> <polygon points="5,20 30,6 55,20" stroke="#B8860B" stroke-width="1.5" fill="none" /> <line x1="30" y1="6" x2="30" y2="2" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round" /> <line x1="28" y1="4" x2="32" y2="4" stroke="#B8860B" stroke-width="1" stroke-linecap="round" />
+        </svg>
+       </div>
+       <div class="campus-card-overlay">
+        <span class="campus-card-label">Main Building</span>
+       </div>
+      </div>
+      <div class="campus-card animate-on-scroll">
+       <div class="campus-card-bg" style="background: linear-gradient(135deg, #2d4a2d, #4a7c4a);">
+        <svg width="60" height="60" viewbox="0 0 60 60" fill="none"><rect x="8" y="28" width="44" height="20" rx="3" stroke="#B8860B" stroke-width="1.5" fill="none" /> <ellipse cx="20" cy="28" rx="8" ry="12" stroke="#F4EDE4" stroke-width="1" fill="none" opacity="0.4" /> <ellipse cx="40" cy="28" rx="8" ry="12" stroke="#F4EDE4" stroke-width="1" fill="none" opacity="0.4" /> <circle cx="30" cy="38" r="4" stroke="#B8860B" stroke-width="1" fill="none" /> <line x1="8" y1="38" x2="52" y2="38" stroke="#F4EDE4" stroke-width="0.5" opacity="0.3" />
+        </svg>
+       </div>
+       <div class="campus-card-overlay">
+        <span class="campus-card-label">Chapel &amp; Gardens</span>
+       </div>
+      </div>
+      <div class="campus-card animate-on-scroll">
+       <div class="campus-card-bg" style="background: linear-gradient(135deg, #3a2a1a, #6b4c2a);">
+        <svg width="60" height="60" viewbox="0 0 60 60" fill="none"><rect x="12" y="22" width="36" height="24" rx="3" stroke="#B8860B" stroke-width="1.5" fill="none" /> <line x1="12" y1="32" x2="48" y2="32" stroke="#F4EDE4" stroke-width="0.8" opacity="0.4" /> <rect x="18" y="26" width="6" height="4" rx="1" stroke="#F4EDE4" stroke-width="0.8" fill="none" opacity="0.5" /> <rect x="27" y="26" width="6" height="4" rx="1" stroke="#F4EDE4" stroke-width="0.8" fill="none" opacity="0.5" /> <rect x="36" y="26" width="6" height="4" rx="1" stroke="#F4EDE4" stroke-width="0.8" fill="none" opacity="0.5" /> <circle cx="30" cy="40" r="3" stroke="#B8860B" stroke-width="1" fill="none" /> <line x1="30" y1="14" x2="30" y2="22" stroke="#B8860B" stroke-width="1.5" stroke-linecap="round" /> <polygon points="20,22 30,14 40,22" stroke="#B8860B" stroke-width="1" fill="none" />
+        </svg>
+       </div>
+       <div class="campus-card-overlay">
+        <span class="campus-card-label">Library &amp; Labs</span>
+       </div>
+      </div>
+      <div class="campus-card animate-on-scroll">
+       <div class="campus-card-bg" style="background: linear-gradient(135deg, #1a2a4a, #3a5a8a);">
+        <svg width="60" height="60" viewbox="0 0 60 60" fill="none"><rect x="10" y="24" width="40" height="22" rx="3" stroke="#B8860B" stroke-width="1.5" fill="none" /> <line x1="10" y1="34" x2="50" y2="34" stroke="#F4EDE4" stroke-width="0.8" opacity="0.3" /> <circle cx="22" cy="29" r="3" stroke="#F4EDE4" stroke-width="1" fill="none" opacity="0.5" /> <circle cx="38" cy="29" r="3" stroke="#F4EDE4" stroke-width="1" fill="none" opacity="0.5" /> <rect x="26" y="36" width="8" height="10" rx="1" stroke="#F4EDE4" stroke-width="0.8" fill="none" opacity="0.4" /> <path d="M10 24 L30 12 L50 24" stroke="#B8860B" stroke-width="1.5" fill="none" stroke-linecap="round" />
+        </svg>
+       </div>
+       <div class="campus-card-overlay">
+        <span class="campus-card-label">Sports Complex</span>
+       </div>
+      </div>
+     </div>
+    </section><!-- Stats Section -->
+    <section class="stats-section">
+     <div class="stats-grid">
+      <div class="stat-item animate-on-scroll">
+       <h2 id="stat1" data-target="500">0</h2>
+       <p>Students</p>
+      </div>
+      <div class="stat-item animate-on-scroll">
+       <h2 id="stat2" data-target="50">0</h2>
+       <p>Faculty</p>
+      </div>
+      <div class="stat-item animate-on-scroll">
+       <h2 id="stat3" data-target="30">0</h2>
+       <p>Years of Excellence</p>
+      </div>
+      <div class="stat-item animate-on-scroll">
+       <h2 id="stat4" data-target="95">0</h2>
+       <p>Graduation Rate %</p>
+      </div>
+     </div>
+    </section><!-- CTA Section -->
+    <section class="cta-section" id="cta">
+     <div class="cta-inner animate-on-scroll">
+      <h2 class="section-heading" id="ctaHeading">Begin Your Journey With Us</h2>
+      <div class="section-divider"></div>
+      <p class="cta-text" id="ctaText">Join a community rooted in faith, academic excellence, and service. Holy Rosary Academy welcomes students who aspire to grow in knowledge and character.</p><a href="https://www.facebook.com/hramoloinc" class="btn-primary" target="_blank" rel="noopener noreferrer"> Get In Touch 
+       <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+       </svg></a>
+     </div>
+    </section>
+   </main><!-- Footer -->
+   <footer class="site-footer">
+    <div class="footer-content">
+     <div class="footer-col">
+      <h4>Holy Rosary Academy</h4>
+      <p>Nurturing minds and hearts through Catholic education since the founding of our institution in Molo, Iloilo.</p>
+     </div>
+     <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+       <li><a href="#hero">Home</a></li>
+       <li><a href="#courses">Courses</a></li>
+       <li><a href="#campus">Campus</a></li>
+       <li><a href="#cta">Contact</a></li>
+      </ul>
+     </div>
+     <div class="footer-col">
+      <h4>Contact</h4>
+      <p>Molo, Iloilo City<br>
+       Philippines</p>
+      <p style="margin-top: 8px;"><a href="https://www.facebook.com/hramoloinc" target="_blank" rel="noopener noreferrer">Facebook Page →</a></p>
+     </div>
+    </div>
+    <div class="footer-bottom">
+     © 2025 Holy Rosary Academy Inc. Molo — All Rights Reserved
+    </div>
+   </footer>
+  </div>
+  <script>
+        // ===== Default Config =====
+        const defaultConfig = {
+            background_color: '#0B1D3A',
+            surface_color: '#F4EDE4',
+            text_color: '#1A1A2E',
+            primary_color: '#B8860B',
+            secondary_color: '#3A6B8C',
+            font_family: 'Cinzel',
+            font_size: 16,
+            hero_title: 'Academic Excellence Guided by Faith',
+            hero_subtitle: 'This is the official website of Holy Rosary Academy Inc. Molo — nurturing minds and hearts through Catholic education.',
+            courses_heading: 'Courses We Offer',
+            campus_heading: 'School Campus',
+            cta_heading: 'Begin Your Journey With Us',
+            cta_text: 'Join a community rooted in faith, academic excellence, and service. Holy Rosary Academy welcomes students who aspire to grow in knowledge and character.'
+        };
+
+        // ===== Navigation =====
+        function toggleMenu() {
+            document.getElementById('hamburger').classList.toggle('open');
+            document.getElementById('mobileOverlay').classList.toggle('open');
+        }
+        function closeMenu() {
+            document.getElementById('hamburger').classList.remove('open');
+            document.getElementById('mobileOverlay').classList.remove('open');
+        }
+
+        // Sticky nav effect
+        const appWrapper = document.getElementById('app-wrapper');
+        appWrapper.addEventListener('scroll', function() {
+            const nav = document.getElementById('siteNav');
+            if (appWrapper.scrollTop > 60) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Active nav link on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links-list a');
+        appWrapper.addEventListener('scroll', function() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (appWrapper.scrollTop >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // ===== Scroll Animations =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15, root: appWrapper });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+        // ===== Counter Animation =====
+        let countersStarted = false;
+        function animateCounters() {
+            if (countersStarted) return;
+            countersStarted = true;
+            document.querySelectorAll('.stat-item h2').forEach(counter => {
+                const target = parseInt(counter.dataset.target);
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    counter.textContent = Math.floor(current) + (counter.id === 'stat4' ? '%' : '+');
+                }, 16);
+            });
+        }
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) animateCounters();
+            });
+        }, { threshold: 0.3, root: appWrapper });
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) statsObserver.observe(statsSection);
+
+        // ===== Element SDK =====
+        async function initApp() {
+            if (!window.elementSdk) return;
+
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange: async (config) => {
+                    const c = { ...defaultConfig, ...config };
+
+                    // Apply colors as CSS variables
+                    const root = document.documentElement;
+                    root.style.setProperty('--clr-bg', c.background_color);
+                    root.style.setProperty('--clr-surface', c.surface_color);
+                    root.style.setProperty('--clr-text', c.text_color);
+                    root.style.setProperty('--clr-primary', c.primary_color);
+                    root.style.setProperty('--clr-secondary', c.secondary_color);
+
+                    // Apply fonts
+                    const customFont = c.font_family || defaultConfig.font_family;
+                    const headingStack = `${customFont}, serif`;
+                    const bodyStack = `'DM Sans', sans-serif`;
+                    document.querySelectorAll('.hero-title, .section-heading, .nav-logo-text, .campus-card-label, .stat-item h2, .course-card h3, .footer-col h4').forEach(el => {
+                        el.style.fontFamily = headingStack;
+                    });
+                    document.querySelectorAll('.hero-subtitle, .section-description, .course-card p, .cta-text, .footer-col p').forEach(el => {
+                        el.style.fontFamily = `'Lora', ${bodyStack}`;
+                    });
+
+                    // Apply font size scaling
+                    const baseSize = c.font_size || defaultConfig.font_size;
+                    document.querySelectorAll('.course-card p, .section-description, .cta-text').forEach(el => {
+                        el.style.fontSize = `${baseSize * 0.875}px`;
+                    });
+                    document.querySelectorAll('.course-card h3').forEach(el => {
+                        el.style.fontSize = `${baseSize * 1.25}px`;
+                    });
+                    document.querySelectorAll('.hero-subtitle').forEach(el => {
+                        el.style.fontSize = `${baseSize * 1.1}px`;
+                    });
+                    document.querySelectorAll('.footer-col p, .footer-col li').forEach(el => {
+                        el.style.fontSize = `${baseSize * 0.8125}px`;
+                    });
+
+                    // Apply text content
+                    const heroTitleEl = document.getElementById('heroTitle');
+                    if (heroTitleEl) {
+                        const parts = c.hero_title.split(' ');
+                        const mid = Math.ceil(parts.length / 2);
+                        const accentPart = parts.slice(0, mid).join(' ');
+                        const restPart = parts.slice(mid).join(' ');
+                        heroTitleEl.innerHTML = `<span class="hero-title-accent" id="heroTitleAccent">${accentPart}</span><br>${restPart}`;
+                    }
+                    const heroSubEl = document.getElementById('heroSubtitle');
+                    if (heroSubEl) heroSubEl.textContent = c.hero_subtitle;
+
+                    const coursesHd = document.getElementById('coursesHeading');
+                    if (coursesHd) coursesHd.textContent = c.courses_heading;
+
+                    const campusHd = document.getElementById('campusHeading');
+                    if (campusHd) campusHd.textContent = c.campus_heading;
+
+                    const ctaHd = document.getElementById('ctaHeading');
+                    if (ctaHd) ctaHd.textContent = c.cta_heading;
+
+                    const ctaTxt = document.getElementById('ctaText');
+                    if (ctaTxt) ctaTxt.textContent = c.cta_text;
+                },
+                mapToCapabilities: (config) => {
+                    const c = { ...defaultConfig, ...config };
+                    return {
+                        recolorables: [
+                            {
+                                get: () => c.background_color || defaultConfig.background_color,
+                                set: (v) => { c.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
+                            },
+                            {
+                                get: () => c.surface_color || defaultConfig.surface_color,
+                                set: (v) => { c.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); }
+                            },
+                            {
+                                get: () => c.text_color || defaultConfig.text_color,
+                                set: (v) => { c.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+                            },
+                            {
+                                get: () => c.primary_color || defaultConfig.primary_color,
+                                set: (v) => { c.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); }
+                            },
+                            {
+                                get: () => c.secondary_color || defaultConfig.secondary_color,
+                                set: (v) => { c.secondary_color = v; window.elementSdk.setConfig({ secondary_color: v }); }
+                            }
+                        ],
+                        borderables: [],
+                        fontEditable: {
+                            get: () => c.font_family || defaultConfig.font_family,
+                            set: (v) => { c.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+                        },
+                        fontSizeable: {
+                            get: () => c.font_size || defaultConfig.font_size,
+                            set: (v) => { c.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+                        }
+                    };
+                },
+                mapToEditPanelValues: (config) => {
+                    const c = { ...defaultConfig, ...config };
+                    return new Map([
+                        ['hero_title', c.hero_title],
+                        ['hero_subtitle', c.hero_subtitle],
+                        ['courses_heading', c.courses_heading],
+                        ['campus_heading', c.campus_heading],
+                        ['cta_heading', c.cta_heading],
+                        ['cta_text', c.cta_text]
+                    ]);
+                }
+            });
+        }
+
+        initApp();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cbb3687b129bc4f',t:'MTc3MDcyMjM4Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
